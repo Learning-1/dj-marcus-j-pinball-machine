@@ -4,7 +4,7 @@
     window.__djMarcusJPinballLoader = true;
 
     const runtime = document.createElement("script");
-    runtime.src = new URL("pinball-licensed-legacy-v2.js", entry).href;
+    runtime.src = new URL("pinball-licensed-legacy-v3.js", entry).href;
     runtime.onerror = () => console.error("Could not load DJ Marcus J's licensed pinball machine.");
     document.head.appendChild(runtime);
 })();
