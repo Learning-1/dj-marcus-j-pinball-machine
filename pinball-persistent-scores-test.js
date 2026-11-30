@@ -722,7 +722,7 @@ async function start(scene) {
     let turnId = null, initials = null, leaders = [];
     let scoreTicket, scoreSave = Promise.resolve(), boardRevision = 0;
     const scoreWorld = config.soloInUnity ? Promise.resolve(null) : Promise.resolve()
-        .then(() => bridge.info(scene))
+        .then(() => BS.PersistFileBridge.info(scene))
         .then(info => /^([a-f0-9]{6})\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1] ?? null)
         .catch(() => null);
 
