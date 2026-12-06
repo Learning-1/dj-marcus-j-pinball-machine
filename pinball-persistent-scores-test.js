@@ -496,9 +496,15 @@ function mountPinballLicense(scene) {
     }
 
     async function buildPanel() {
-        const { obj, ui, layout } = await createPanel("Pinball activation", 400, paymentUrl ? 295 : 215);
+        const { obj, ui, layout } = await createPanel("Pinball activation", 400, paymentUrl ? 360 : 280);
         status = new BS.UILabel(ui, layout);
         status.SetStyles({ fontSize: 24, color: "#FFFFFF", marginBottom: 8 });
+        const contact = new BS.UILabel(ui, layout);
+        contact.text = "Contact DJ Marcus J to activate your game:";
+        contact.SetStyles({ fontSize: 17, color: "#FFFFFF", marginBottom: 4 });
+        const handles = new BS.UILabel(ui, layout);
+        handles.text = "Altspace: DJMARCUSJ     Instagram: dj_marcusj";
+        handles.SetStyles({ fontSize: 16, color: "#FFFFFF", marginBottom: 12 });
         if (/^https:\/\/[^\s]+$/i.test(paymentUrl)) {
             const payment = new BS.UITextField(ui, layout);
             payment.value = paymentUrl;
