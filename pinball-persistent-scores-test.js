@@ -541,7 +541,7 @@ function mountPinballLicense(scene) {
         let message;
         try {
             const info = await bridge.info(scene);
-            const world = /^([a-f0-9]{6})\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1];
+            const world = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1];
             if (!info.worldId || !world) throw Error("Published Altspace world required");
             owner = info.canWrite === true;
             const payload = { product, world };
@@ -656,7 +656,7 @@ async function start(scene) {
     addMachinePlate().catch(error => console.warn("Pinball machine ID plate", error));
     async function applySkin() {
         const info = await BS.PersistFileBridge.info(scene);
-        const world = /^([a-f0-9]{6})\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1];
+        const world = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1];
         if (!world) return;
         const response = await fetch(api + "/pinball-skin?" + new URLSearchParams({ world, machine }));
         if (!response.ok) throw Error("Skin lookup failed");
@@ -729,7 +729,7 @@ async function start(scene) {
     let scoreTicket, scoreSave = Promise.resolve(), boardRevision = 0;
     const scoreWorld = config.soloInUnity ? Promise.resolve(null) : Promise.resolve()
         .then(() => BS.PersistFileBridge.info(scene))
-        .then(info => /^([a-f0-9]{6})\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1] ?? null)
+        .then(info => /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.worldspace\.host$/.exec(new URL(info.url).hostname)?.[1] ?? null)
         .catch(() => null);
 
     async function scoreRequest(path, payload) {
