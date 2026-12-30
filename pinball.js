@@ -1,10 +1,1 @@
-;(() => {
-    const entry = document.currentScript?.src;
-    if (!entry || window.__djMarcusJPinballLoader) return;
-    window.__djMarcusJPinballLoader = true;
-
-    const runtime = document.createElement("script");
-    runtime.src = new URL("pinball-persistent-scores-test.js?v=313e035", entry).href;
-    runtime.onerror = () => console.error("Could not load DJ Marcus J's licensed pinball machine.");
-    document.head.appendChild(runtime);
-})();
+;(()=>{const e=document.currentScript?.src;if(!e||window.__djMarcusJPinballLoader)return;window.__djMarcusJPinballLoader=true;const s=document.createElement("script");s.src=new URL("pinball-custom-finishes.js?v=8da3cbd",e).href;s.onerror=()=>console.error("Could not load DJ Marcus J’s licensed pinball machine.");document.head.appendChild(s)})();
